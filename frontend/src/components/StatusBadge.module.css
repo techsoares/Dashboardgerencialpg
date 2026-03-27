@@ -1,0 +1,31 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.progress {
+  color: var(--color-primary-light);
+  background: rgba(53, 89, 235, 0.12);
+}
+
+.review {
+  color: var(--color-secondary-pink);
+  background: rgba(254, 112, 189, 0.12);
+}
+
+.open {
+  color: #cccccc;
+  background: rgba(204, 204, 204, 0.12);
+}
+
+.neutral {
+  color: rgba(204, 204, 204, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+}

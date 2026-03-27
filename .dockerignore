@@ -1,0 +1,15 @@
+# Keep Docker build context minimal and avoid leaking local secrets/artifacts
+**/.env
+**/.env.*
+!.env.example
+!.env.prod.example
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/*.pyc
+**/node_modules/
+**/dist/
+**/.DS_Store
+**/Thumbs.db

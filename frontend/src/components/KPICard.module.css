@@ -1,0 +1,50 @@
+.card {
+  position: relative;
+  overflow: hidden;
+  min-height: 172px;
+  padding: 22px;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at top right, rgba(53, 89, 235, 0.08), transparent 36%),
+    rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(204, 204, 204, 0.1);
+}
+
+.topBar {
+  width: 72px;
+  height: 8px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.primary .topBar {
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary-dark));
+}
+
+.pink .topBar {
+  background: linear-gradient(135deg, var(--color-secondary-pink), var(--color-primary-dark));
+}
+
+.neutral .topBar {
+  background: linear-gradient(135deg, var(--color-secondary-gray), var(--color-primary-light));
+}
+
+.title {
+  color: rgba(204, 204, 204, 0.72);
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.value {
+  display: block;
+  color: var(--color-primary-light);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.hint {
+  max-width: 24ch;
+  color: rgba(204, 204, 204, 0.72);
+  line-height: 1.45;
+}

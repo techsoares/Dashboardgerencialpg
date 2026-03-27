@@ -1,0 +1,40 @@
+:root {
+  --color-primary-light: #3559EB;
+  --color-primary-dark: #0120EB;
+  --color-secondary-pink: #FE70BD;
+  --color-secondary-gray: #CCCCCC;
+  --color-surface: #17171C;
+  --color-surface-muted: #121216;
+  --color-surface-strong: #202029;
+  --color-text-primary: #F4F7FF;
+  --color-text-secondary: #9AA4C7;
+  --color-border: rgba(204, 204, 204, 0.12);
+  --radius-xl: 16px;
+  --radius-lg: 12px;
+  --container-width: 1240px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(53, 89, 235, 0.16), transparent 30%),
+    radial-gradient(circle at top right, rgba(254, 112, 189, 0.08), transparent 22%),
+    #121212;
+  color: var(--color-text-primary);
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}

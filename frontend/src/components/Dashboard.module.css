@@ -1,0 +1,194 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tableSection {
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(204, 204, 204, 0.12);
+  background: linear-gradient(180deg, rgba(22, 22, 28, 0.96), rgba(14, 14, 18, 0.96));
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.sectionEyebrow {
+  color: var(--color-primary-light);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.sectionTitle {
+  color: #f4f7ff;
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 10px;
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(53, 89, 235, 0.12);
+  color: #dbe4ff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tableBody {
+  min-height: 360px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.paginationMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.paginationText {
+  color: rgba(204, 204, 204, 0.72);
+  font-size: 0.88rem;
+}
+
+.paginationActions {
+  display: flex;
+  gap: 12px;
+}
+
+.paginationButton {
+  min-height: 42px;
+  min-width: 112px;
+  padding: 0 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(204, 204, 204, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f4f7ff;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.paginationButton:hover:not(:disabled) {
+  border-color: var(--color-primary-light);
+  background: rgba(53, 89, 235, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(53, 89, 235, 0.12), 0 0 22px rgba(53, 89, 235, 0.08);
+  transform: translateY(-1px);
+}
+
+.paginationButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.stateBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 320px;
+  border-radius: var(--radius-xl);
+  border: 1px dashed rgba(204, 204, 204, 0.14);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.stateText {
+  font-size: 0.9375rem;
+  color: rgba(204, 204, 204, 0.78);
+}
+
+.errorText {
+  font-size: 0.9375rem;
+  color: #9b2f6c;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(53, 89, 235, 0.2);
+  border-top-color: var(--color-primary-light);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1100px) {
+  .kpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 840px) {
+  .sectionHeading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .activeFilters {
+    justify-content: start;
+  }
+
+  .pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .paginationActions {
+    width: 100%;
+  }
+
+  .paginationButton {
+    flex: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .kpiGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tableSection {
+    padding: 18px;
+  }
+}

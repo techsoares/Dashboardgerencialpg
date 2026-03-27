@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Pratico - PGMais Dashboard Corporativo</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --panel: #17171c;
+      --panel-soft: #1d1d24;
+      --border: rgba(204, 204, 204, 0.14);
+      --text: #f5f7ff;
+      --muted: rgba(204, 204, 204, 0.78);
+      --blue-1: #3559EB;
+      --blue-2: #0120EB;
+      --pink: #FE70BD;
+      --gray: #CCCCCC;
+      --radius: 16px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Lato, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(53, 89, 235, 0.10), transparent 24%),
+        radial-gradient(circle at top right, rgba(254, 112, 189, 0.06), transparent 20%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: #8ea4ff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #ffffff;
+    }
+
+    .shell {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero {
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at top left, rgba(53, 89, 235, 0.14), transparent 36%),
+        linear-gradient(180deg, rgba(24, 24, 31, 0.98), rgba(17, 17, 22, 0.98));
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--blue-1);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.04;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 18px 0 0;
+      max-width: 820px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .notice {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(254, 112, 189, 0.20);
+      background: rgba(254, 112, 189, 0.08);
+      color: #ffe7f4;
+    }
+
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 24px 0 0;
+    }
+
+    .toc a {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text);
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .toc a:hover {
+      border-color: var(--blue-1);
+      box-shadow: 0 0 18px rgba(53, 89, 235, 0.10);
+      transform: translateY(-1px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .sidebar,
+    .content section,
+    .card,
+    .mini-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(24, 24, 31, 0.96), rgba(17, 17, 22, 0.96));
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 18px;
+      align-self: start;
+      padding: 18px;
+    }
+
+    .sidebar h2 {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    .sidebar a:hover {
+      color: #fff;
+      background: rgba(53, 89, 235, 0.10);
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .content section {
+      padding: 24px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.55rem;
+      line-height: 1.15;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.05rem;
+      color: #e7ecff;
+    }
+
+    p, li {
+      color: var(--muted);
+    }
+
+    ul, ol {
+      margin: 10px 0 0 18px;
+      padding: 0;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .card,
+    .mini-card {
+      padding: 18px;
+    }
+
+    .card strong,
+    .mini-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge.blue {
+      background: rgba(53, 89, 235, 0.14);
+      color: #bfcaff;
+    }
+
+    .badge.pink {
+      background: rgba(254, 112, 189, 0.14);
+      color: #ffd7ea;
+    }
+
+    .badge.gray {
+      background: rgba(204, 204, 204, 0.12);
+      color: #e7e7e7;
+    }
+
+    .code,
+    pre {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.93rem;
+    }
+
+    pre {
+      margin: 14px 0 0;
+      padding: 16px;
+      overflow: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #e9eeff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    th {
+      color: var(--gray);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(53, 89, 235, 0.06);
+      border-top: none;
+    }
+
+    .footer {
+      margin-top: 20px;
+      color: rgba(204, 204, 204, 0.55);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero" id="topo">
+      <p class="eyebrow">PGMais Dashboard Corporativo</p>
+      <h1>Manual pratico de uso, operacao e referencia rapida</h1>
+      <p class="subtitle">
+        Este manual descreve o estado atual do sistema, o fluxo de uso no frontend,
+        os comportamentos do backend, dependencias externas e os pontos mais importantes
+        para operacao, suporte e evolucao do produto.
+      </p>
+      <div class="notice">
+        Estado considerado neste manual: Sprint 9, com autenticacao Google ativa,
+        sincronizacao Jira -> banco funcionando, filtros dinamicos, link direto para o Jira e paginacao server-side de 50 itens por pagina.
+      </div>
+      <nav class="toc">
+        <a href="#visao-geral">Visao geral</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#fluxo-usuario">Fluxo do usuario</a>
+        <a href="#operacao">Operacao e sync</a>
+        <a href="#urls">URLs e endpoints</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <aside class="sidebar">
+        <h2>Indice</h2>
+        <a href="#visao-geral">1. Visao geral do sistema</a>
+        <a href="#arquitetura">2. Arquitetura atual</a>
+        <a href="#funcionalidades">3. Funcionalidades disponiveis</a>
+        <a href="#fluxo-usuario">4. Como usar no dia a dia</a>
+        <a href="#filtros">5. Regras dos filtros</a>
+        <a href="#tabela">6. Tabela de chamados</a>
+        <a href="#kpis">7. KPIs do dashboard</a>
+        <a href="#operacao">8. Sync e operacao</a>
+        <a href="#urls">9. URLs e endpoints</a>
+        <a href="#boas-praticas">10. Boas praticas</a>
+        <a href="#troubleshooting">11. Problemas comuns</a>
+        <a href="#anotacoes">12. Observacoes importantes</a>
+      </aside>
+
+      <main class="content">
+        <section id="visao-geral">
+          <h2>1. Visao geral do sistema</h2>
+          <p>
+            O PGMais Dashboard Corporativo e uma interface executiva para consulta de chamados do Jira.
+            A aplicacao autentica usuarios via Google SSO, sincroniza issues do Jira Cloud para o banco PostgreSQL no Supabase
+            e apresenta os dados em um dashboard com filtros por conta e projeto.
+          </p>
+          <div class="cards">
+            <article class="card">
+              <strong>Objetivo principal</strong>
+              <p>Centralizar a visao operacional dos chamados ativos e reduzir o tempo de busca por conta, projeto e status.</p>
+            </article>
+            <article class="card">
+              <strong>Fonte de verdade dos dados</strong>
+              <p>O frontend nao consulta o Jira diretamente. Ele consome o backend, que le a tabela <span class="code">jira_issues</span> no banco.</p>
+            </article>
+            <article class="card">
+              <strong>Dependencia critica</strong>
+              <p>Os filtros e a tabela dependem de sincronizacao previa Jira -> banco. Sem sync, o dashboard fica vazio ou incompleto.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="arquitetura">
+          <h2>2. Arquitetura atual</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Camada</th>
+                <th>Tecnologia</th>
+                <th>Responsabilidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Frontend</td>
+                <td>React 19 + Vite</td>
+                <td>Login, filtros, KPIs, tabela de chamados, navegacao do usuario.</td>
+              </tr>
+              <tr>
+                <td>Backend</td>
+                <td>FastAPI + Uvicorn</td>
+                <td>Auth, validacao de token Google, emissao de JWT interno, leitura paginada das issues e sync com Jira.</td>
+              </tr>
+              <tr>
+                <td>Banco</td>
+                <td>Supabase Postgres</td>
+                <td>Persistencia da tabela <span class="code">jira_issues</span>, incluindo payload bruto em JSONB.</td>
+              </tr>
+              <tr>
+                <td>Integracao</td>
+                <td>Jira Cloud REST API</td>
+                <td>Busca de issues ativas para upsert no banco.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="funcionalidades">
+          <h2>3. Funcionalidades disponiveis</h2>
+          <div>
+            <span class="badge blue">Google SSO</span>
+            <span class="badge blue">Filtros dinamicos</span>
+            <span class="badge blue">Busca digitavel</span>
+            <span class="badge blue">Link para Jira</span>
+            <span class="badge blue">Paginacao 50 itens</span>
+            <span class="badge pink">Restricao por dominio</span>
+            <span class="badge gray">Dark mode base</span>
+          </div>
+          <h3>O que o sistema faz hoje</h3>
+          <ul>
+            <li>Autentica via Google SSO no frontend.</li>
+            <li>O backend aceita apenas emails <span class="code">@pgmais.com.br</span> e <span class="code">@ciclo.com.br</span>.</li>
+            <li>Emite JWT interno apos validacao do Google ID Token.</li>
+            <li>Lista issues sincronizadas do Jira em ordem de atualizacao.</li>
+            <li>Exibe KPIs resumidos sobre o conjunto filtrado.</li>
+            <li>Permite filtrar por conta e projeto usando dropdown pesquisavel.</li>
+            <li>Abre o chamado original no Jira ao clicar na chave da issue.</li>
+            <li>Mostra apenas 50 linhas por pagina para aliviar o frontend.</li>
+          </ul>
+        </section>
+
+        <section id="fluxo-usuario">
+          <h2>4. Como usar no dia a dia</h2>
+          <ol>
+            <li>Acesse o frontend e clique em <span class="code">Entrar com Google</span>.</li>
+            <li>Conclua o SSO com um email permitido.</li>
+            <li>No dashboard, use o filtro de <span class="code">Conta</span> ou <span class="code">Projeto</span>.</li>
+            <li>Digite parte do nome para achar a opcao mais rapido.</li>
+            <li>Selecione uma opcao no dropdown ou mantenha o texto digitado para busca livre.</li>
+            <li>Clique em <span class="code">Aplicar filtros</span>.</li>
+            <li>Veja os KPIs, a lista detalhada e use <span class="code">Anterior</span> / <span class="code">Proxima</span> para navegar.</li>
+            <li>Clique na chave do Jira para abrir o ticket em nova aba.</li>
+          </ol>
+          <pre>Exemplos de busca util:
+Conta: itau, porto, kroton, tim
+Projeto: dx, msg, opc, ef</pre>
+        </section>
+
+        <section id="filtros">
+          <h2>5. Regras dos filtros</h2>
+          <ul>
+            <li>Os filtros sao abastecidos pelo endpoint <span class="code">GET /api/issues/filters</span>.</li>
+            <li>Esse endpoint nao busca no Jira em tempo real. Ele retorna valores distintos gravados no banco.</li>
+            <li>O filtro de <span class="code">Projeto</span> usa a chave do projeto Jira.</li>
+            <li>O filtro de <span class="code">Conta</span> usa o campo Account do Jira atualmente mapeado pelo backend.</li>
+            <li>Se o dropdown estiver vazio, o primeiro suspeito deve ser ausencia de sync ou base sem dados.</li>
+          </ul>
+          <div class="cards">
+            <article class="mini-card">
+              <strong>Projeto</strong>
+              <p>Busca exata no backend usando <span class="code">project_key == valor</span>.</p>
+            </article>
+            <article class="mini-card">
+              <strong>Conta</strong>
+              <p>Busca parcial no backend usando <span class="code">ILIKE %valor%</span>.</p>
+            </article>
+            <article class="mini-card">
+              <strong>UX atual</strong>
+              <p>Dropdown customizado com digitacao para localizar opcoes mais rapido.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="tabela">
+          <h2>6. Tabela de chamados</h2>
+          <p>A tabela mostra a fila operacional detalhada e hoje possui as colunas abaixo.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Coluna</th>
+                <th>Comportamento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Chave do Jira</td>
+                <td>Link clicavel para <span class="code">https://pgmais.atlassian.net/browse/ISSUE_KEY</span>.</td>
+              </tr>
+              <tr>
+                <td>Projeto / Conta</td>
+                <td>Mostra a chave do projeto e a conta associada.</td>
+              </tr>
+              <tr>
+                <td>Resumo</td>
+                <td>Descricao resumida do chamado.</td>
+              </tr>
+              <tr>
+                <td>Status</td>
+                <td>Badge estilizada com cor de apoio conforme o status.</td>
+              </tr>
+              <tr>
+                <td>Atualizacao</td>
+                <td>Data e hora formatadas em <span class="code">pt-BR</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="kpis">
+          <h2>7. KPIs do dashboard</h2>
+          <ul>
+            <li><strong>Total de Chamados Abertos:</strong> total de itens retornados pelo filtro atual.</li>
+            <li><strong>Chamados Criticos:</strong> inferido a partir da prioridade presente no payload bruto do Jira.</li>
+            <li><strong>Aguardando Cliente:</strong> calcula por palavras-chave em status relacionados a cliente.</li>
+            <li><strong>Em Progresso:</strong> calcula por palavras-chave como andamento e progress.</li>
+          </ul>
+          <p>
+            Observacao importante: os KPIs sao calculados com base nos itens da pagina consultada e do payload recebido.
+            Se o produto evoluir para KPIs globais de todo o universo filtrado, o ideal sera calcular isso no backend.
+          </p>
+        </section>
+
+        <section id="operacao">
+          <h2>8. Operacao, sync e dependencia do Jira</h2>
+          <h3>Como os dados chegam ao dashboard</h3>
+          <ol>
+            <li>O backend faz sync das issues ativas do Jira.</li>
+            <li>As issues sao gravadas na tabela <span class="code">jira_issues</span>.</li>
+            <li>O frontend consome a API do backend.</li>
+          </ol>
+
+          <h3>Rotina de sync manual</h3>
+          <p>Existe uma rota administrativa para disparar sincronizacao manual.</p>
+          <pre>POST /api/admin/sync</pre>
+
+          <h3>Ponto tecnico importante</h3>
+          <p>
+            O Jira Cloud do tenant atual exige o endpoint moderno <span class="code">/rest/api/3/search/jql</span>.
+            O client do backend ja foi ajustado para esse formato e para a paginacao atual da API do Jira.
+          </p>
+
+          <h3>Quando suspeitar de problema de sync</h3>
+          <ul>
+            <li>Filtros vazios.</li>
+            <li>Tabela sem linhas mesmo com Jira ativo.</li>
+            <li>Contas aparecendo como <span class="code">Sem Conta</span> em excesso.</li>
+            <li>Divergencia forte entre Jira e dashboard.</li>
+          </ul>
+        </section>
+
+        <section id="urls">
+          <h2>9. URLs e endpoints uteis</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Recurso</th>
+                <th>URL / rota</th>
+                <th>Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Frontend local</td>
+                <td><a href="http://localhost:4000">http://localhost:4000</a></td>
+                <td>Acesso principal ao dashboard.</td>
+              </tr>
+              <tr>
+                <td>Backend health</td>
+                <td><a href="http://localhost:9090/health">http://localhost:9090/health</a></td>
+                <td>Verificar se a API esta de pe.</td>
+              </tr>
+              <tr>
+                <td>Swagger FastAPI</td>
+                <td><a href="http://localhost:9090/docs">http://localhost:9090/docs</a></td>
+                <td>Documentacao interativa da API.</td>
+              </tr>
+              <tr>
+                <td>Issues filtradas</td>
+                <td><span class="code">GET /api/issues</span></td>
+                <td>Retorna dados paginados do dashboard.</td>
+              </tr>
+              <tr>
+                <td>Opcoes dos filtros</td>
+                <td><span class="code">GET /api/issues/filters</span></td>
+                <td>Retorna contas e projetos distintos.</td>
+              </tr>
+              <tr>
+                <td>Sync manual</td>
+                <td><span class="code">POST /api/admin/sync</span></td>
+                <td>Busca dados do Jira e grava no banco.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Exemplo de consulta paginada</h3>
+          <pre>GET /api/issues?page=1&amp;page_size=50
+GET /api/issues?project_key=DX&amp;page=2&amp;page_size=50
+GET /api/issues?account=itau&amp;page=1&amp;page_size=50</pre>
+        </section>
+
+        <section id="boas-praticas">
+          <h2>10. Boas praticas de uso e operacao</h2>
+          <ul>
+            <li>Use filtros para reduzir o universo antes de navegar por varias paginas.</li>
+            <li>Quando houver inconsistencia, valide primeiro o sync e depois o frontend.</li>
+            <li>Nao exponha credenciais do Jira, Supabase ou JWT em screenshots, chats ou commits.</li>
+            <li>Ao trocar dominio ou ambiente, revise Google OAuth, CORS e variaveis do frontend.</li>
+            <li>Para validacao local, priorize <span class="code">/health</span>, <span class="code">/docs</span> e o endpoint de filtros.</li>
+          </ul>
+        </section>
+
+        <section id="troubleshooting">
+          <h2>11. Troubleshooting rapido</h2>
+          <h3>1. Tela branca ou frontend fora do ar</h3>
+          <ul>
+            <li>Valide se a porta <span class="code">4000</span> esta ouvindo.</li>
+            <li>Reinicie o frontend.</li>
+            <li>Com Node desatualizado, o <span class="code">vite dev</span> pode ficar instavel.</li>
+          </ul>
+
+          <h3>2. Login Google falhando</h3>
+          <ul>
+            <li>Confirme se o client id esta correto no <span class="code">.env</span>.</li>
+            <li>Confirme os origins autorizados no Google Cloud Console.</li>
+            <li>O backend rejeita emails fora dos dominios permitidos.</li>
+          </ul>
+
+          <h3>3. Filtros vazios</h3>
+          <ul>
+            <li>Verifique se o sync com Jira foi executado.</li>
+            <li>Consulte <span class="code">GET /api/issues/filters</span>.</li>
+            <li>Confirme se a tabela <span class="code">jira_issues</span> possui registros.</li>
+          </ul>
+
+          <h3>4. Tabela muito lenta ou pesada</h3>
+          <ul>
+            <li>O sistema ja esta limitado a 50 itens por pagina.</li>
+            <li>Use filtro por conta ou projeto para reduzir ainda mais a carga visual.</li>
+          </ul>
+
+          <h3>5. Clique na issue nao abre o Jira</h3>
+          <ul>
+            <li>Verifique conectividade com <span class="code">pgmais.atlassian.net</span>.</li>
+            <li>Confirme se o navegador nao bloqueou abertura em nova aba.</li>
+          </ul>
+        </section>
+
+        <section id="anotacoes">
+          <h2>12. Observacoes importantes para evolucao</h2>
+          <ul>
+            <li>Hoje os KPIs sao baseados no payload retornado pela consulta atual e nao em agregacoes dedicadas do backend.</li>
+            <li>Os filtros dependem do banco e nao do Jira online.</li>
+            <li>Existe valor em automatizar a sincronizacao periodica para nao depender apenas do sync manual.</li>
+            <li>Para producao, monitorar health da API, erros de auth, falhas de sync e latencia do banco e do Jira.</li>
+          </ul>
+          <p>
+            Este manual e um guia operacional rapido. Para arquitetura mais profunda, estrategia de deploy ou runbook de incidentes,
+            o ideal e manter um documento complementar de operacao SRE.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <p class="footer">
+      Manual gerado para o monorepo PGMais Dashboard Corporativo. Atualizado em 27/03/2026.
+    </p>
+  </div>
+</body>
+</html>
